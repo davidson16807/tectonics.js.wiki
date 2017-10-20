@@ -9,7 +9,7 @@ Tectonics.js is organized into several layers:
 | **"Model" layer** | takes academic code and ties it together into object-oriented classes |
 | **"View" layer** | takes the model and represents it visually in some way |
 
-each layer is able to use the layers below it, e.g. the "view" layer can directly invoke code from the "model" layer, the "academic" layer, and the "raster" layer, as it sees fit. In addition, the javascript used to generate the html uses it's own model/view distinction using Vue.js, but this isn't all that important.
+Each layer is able to use the layers below it, e.g. the "view" layer can directly invoke code from the "model" layer, the "academic" layer, and the "raster" layer, as it sees fit. In addition, the javascript used to generate the html has it's own model/view distinction using Vue.js, but this is completely unrelated to the model and view layers mentioned above.
 
 Let's start by describing the most fundamental data structures in the raster layer: the raster, the grid, the fibonacci sphere and the voronoi sphere
 
