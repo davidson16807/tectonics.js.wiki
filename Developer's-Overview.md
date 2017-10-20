@@ -14,9 +14,11 @@ Each layer is able to use the layers below it, e.g. the "view" layer can directl
 Let's start by describing the most fundamental data structures in the raster layer: the raster, the grid, the fibonacci sphere and the voronoi sphere
 
 #Grid
+
 A grid is a representation of a surface using an array of interconnected, equidistant vertices. In theory, a grid could represent the surface of any 3d object: a sphere, a cube, a donut, anything. For practical considerations, tectonics only uses the grid class for spheres. 
 
 #FibonacciSphere
+
 More specifically, the model uses spherical [fibonacci grids](). 
 
 What is a Fibonacci grid? A Fibonacci grid is an approximation for a grid that is formed from an arbitrary number of roughly equidistant vertices. Pass it any positive number and you'll get a mesh back containing that exact number of vertices for each hemisphere. Every vertex in a fibonacci grid is roughly equidistant to its neighbors, no matter how many vertices there are. This makes it ideal for us, because we really want equidistant vertices. 
@@ -27,6 +29,7 @@ It might seem strange why this would produce equidistant vertices. For a gentle 
 
 
 #Raster
+
 A raster maps a value to every vertex on a grid. Any number of data types can be used for the value - it can be a vector, a float, or an integer. In practice, Tectonics.js only implements rasters for vectors, float32s, uint8s, and uint16s. 
 
 We can manipulate rasters using many different operational paradigms. We can perform vector calculus, binary morphology, image analysis, etc. We don't want to implement all this functionality in a single class because it violates separation of concerns. We don't care about vector calculus when we're writing code for binary morphology, so why should we store their code in the same place? Nor do we want to implement all this functionality across multiple raster subclasses, because we have to switch between these paradigms effortlessly, and we to want to constantly coerce rasters to different subclasses. 
@@ -36,6 +39,7 @@ So we split functionality across several namespaces. Each namespace provides fun
 Rasters are simple data structures. I want them to be almost like primitive objects. They're really just TypedArrays with an extra "grid" attribute that represents the grid they work with. I don't use multi-dimensional array because most raster operations amount to doing the same operation over many vertices, without having to look up values for neighboring vertices. This sort of stuff can be easily done with a single dimensional array - all it requires is a single for loop.
 
 #VoronoiSphere
+
 Given a raster and a point in space, we want to very quickly identify the value that appears at that point in the raster. This is one of the most fundamental operations in our model. There are normally 10,000 vertices in a standard grid cell, and they each perform this sort of look up multiple times per frame, so we could easily be doing this operation millions of times per second. It's really important to get right. So how do we do this? 
 
 We could write some complex function that maps xyz coordinates back to a vertex id in a fibonacci grid but 1.) that's hard, 2.) that's probably slow, and 3.) that doesn't work with non-fibonacci grids. 
