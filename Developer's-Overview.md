@@ -13,11 +13,11 @@ Each layer is able to use the layers below it, e.g. the "view" layer can directl
 
 Let's start by describing the most fundamental data structures in the raster layer: the raster, the grid, the fibonacci sphere and the voronoi sphere
 
-#Grid
+# Grid
 
 A grid is a representation of a surface using an array of interconnected, equidistant vertices. In theory, a grid could represent the surface of any 3d object: a sphere, a cube, a donut, anything. For practical considerations, tectonics only uses the grid class for spheres. 
 
-#FibonacciSphere
+# FibonacciSphere
 
 More specifically, the model uses spherical [fibonacci grids](). 
 
@@ -28,7 +28,7 @@ How does it do this? Vertices start out at the meridian and are spaced at regula
 It might seem strange why this would produce equidistant vertices. For a gentle (and fascinating) introduction as to why this algorithm works, I highly recommend this [Vihart video]().
 
 
-#Raster
+# Raster
 
 A raster maps a value to every vertex on a grid. Any number of data types can be used for the value - it can be a vector, a float, or an integer. In practice, Tectonics.js only implements rasters for vectors, float32s, uint8s, and uint16s. 
 
@@ -38,7 +38,7 @@ So we split functionality across several namespaces. Each namespace provides fun
 
 Rasters are simple data structures. I want them to be almost like primitive objects. They're really just TypedArrays with an extra "grid" attribute that represents the grid they work with. I don't use multi-dimensional array because most raster operations amount to doing the same operation over many vertices, without having to look up values for neighboring vertices. This sort of stuff can be easily done with a single dimensional array - all it requires is a single for loop.
 
-#VoronoiSphere
+# VoronoiSphere
 
 Given a raster and a point in space, we want to very quickly identify the value that appears at that point in the raster. This is one of the most fundamental operations in our model. There are normally 10,000 vertices in a standard grid cell, and they each perform this sort of look up multiple times per frame, so we could easily be doing this operation millions of times per second. It's really important to get right. So how do we do this? 
 
