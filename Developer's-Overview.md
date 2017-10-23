@@ -19,7 +19,7 @@ A grid is a representation of a surface using an array of interconnected, equidi
 
 ## FibonacciSphere
 
-More specifically, the model uses spherical [fibonacci grids](). 
+More specifically, the model uses spherical [fibonacci grids](http://onlinelibrary.wiley.com/store/10.1256/qj.05.227/asset/200613261901_ftp.pdf?v=1&t=j94gofub&s=aaef5f4fcc7d10e43d5c166d371923e3bf90eab8). 
 
 What is a Fibonacci grid? A Fibonacci grid is an approximation for a grid that is formed from an arbitrary number of roughly equidistant vertices. Pass it any positive number and you'll get a mesh back containing that exact number of vertices for each hemisphere. Every vertex in a fibonacci grid is roughly equidistant to its neighbors, no matter how many vertices there are. This makes it ideal for us, because we really want equidistant vertices. 
 
