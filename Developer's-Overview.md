@@ -4,7 +4,7 @@ Tectonics.js is organized into several layers:
  
 | Layer | Description |
 | :--- | :--- |
-| **"Raster" layer** | implements fundamental data structures used throughout to the model: the raster, the grid, and the voronoi sphere. This layer only includes small, stateless functions that can be used in many circumstances that may not have anything to do with modeling, like vector calculus and image analysis.  |
+| **"Raster" layer** | implements fundamental data structures used throughout to the model: the raster, the grid, and the voronoi sphere. This layer only includes small, stateless functions that can be used in circumstances outside modeling, like vector calculus and image analysis.  |
 | **"Academic" layer** | takes raster code and uses it to express the academic aspects of the model. This layer separates academic concerns (like how to model something mathematically) from architectural concerns (like how a model is represented in object-oriented programming). It's composed entirely of small, stateless, static functions that usually rely heavily on math. |
 | **"Model" layer** | takes academic code and ties it together into object-oriented classes |
 | **"View" layer** | takes the model and represents it visually in some way |
