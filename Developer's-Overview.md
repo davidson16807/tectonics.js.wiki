@@ -11,6 +11,8 @@ Tectonics.js is organized into several layers:
 
 Each layer is able to use the layers below it, e.g. the "view" layer can directly invoke code from the "model" layer, the "academic" layer, and the "raster" layer, as it sees fit. In addition, the javascript used to handle the html has it's own model/view distinction using Vue.js, but this is completely unrelated to the model and view layers mentioned above.
 
+# Raster
+
 Let's start by describing the most fundamental data structures in the raster layer: the raster, the grid, the fibonacci sphere and the voronoi sphere
 
 ## Grid
@@ -51,3 +53,30 @@ Since we already work exclusively with spheres, we could write a 2d hash map tha
 So instead, what Tectonics.js does is use a 6 sided [cube-sphere](https://en.wikipedia.org/wiki/Quadrilateralized_spherical_cube) as its hash map. We first map xyz to one of the six sides of a cube. If z is positive and is the largest of the xyz coordinates, then we map to xy coordinates on the +z side. Then, we plug the xy coordinates into the +z hash map, and this gives us vertex id. 
 
 It's important to note this approach only works well for spheres. Grid is design to work for any 3d surface, so our Grid class can't depend on VoronoiSphere directly. Instead, we use the [inversion of control](https://en.wikipedia.org/wiki/Inversion_of_control) pattern - we pass a function to Grid that generates a VoronoiSphere given a list of vertices, then Grid invokes that function and stores the return value as its hash map.  
+
+## Raster functions
+
+Functions within the raster layer all have a common format:
+
+```
+Namespace.raster_function(raster1, raster2, result){
+    result = result || Float32Raster(raster1.grid);
+
+    ASSERT_IS_ARRAY(raster1, Float32Array)
+    ASSERT_IS_ARRAY(raster2, Float32Array)
+    ASSERT_IS_ARRAY(result, Float32Array)
+
+    ...
+    return result
+}
+```
+
+Let's break it down:
+
+* `Namespace` is a CamelCase name that indicates the raster data type and paradigm, for instance: `BinaryMorphology`, `ScalarField`, or `VectorRasterImageAnalysis`. 
+
+* `raster_function` is a underscore_delimited name that indicates the operation to perform, for instance: `add_field`, or `average`
+
+* `result` is an optional parameter that will store the return value of the function, if passed. The reason we use this parameter is namely due to performance. For performance reasons, all rasters are implemented as Javascript TypedArrays. TypedArrays can be very performant for read/write operations, but they can be very slow to create. To avoid creating an unnecessary TypedArray, we allow the developer to pass a TypedArray that already exists.  Usually, you don't need to worry about passing a value to the `result` parameter, but sometimes it can be really helpful while writing performant code.
+
+* `ASSERT_IS_ARRAY` is a macro we can use to perform type checking on code during development. In production, a flag is set that turns off type checking for performance reasons. Please note: it is a *macro*, not a *function*! Tectonics.js comes with a Makefile that passes Javascript from the "precompiled" subfolder to a cpp preprocessor, which turns it into proper, browser-readable code under the "postcompiled" folder. 
