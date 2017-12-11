@@ -1,5 +1,30 @@
 This is a general overview of the model for people who want to develop for it. 
 
+# Quickstart
+
+Tectonics.js is a completely static web app - no server required! Tectonics.js also abstains from webdev tools like Node, NPM, and Gulp, so if you want to run Tectonics.js locally, simply clone the repo and load up "./index.html" in the browser of your choice:
+
+```
+git clone https://github.com/davidson16807/tectonics.js.git
+chrome tectonics.js/index.html
+```
+
+Code for Tectonics.js resides in three folders under the project's root directory:
+
+* **precompiled**
+* **postcompiled**
+* **noncompiled**
+
+Virtually all model code resides in the "noncompiled" folder. You can edit code under this folder just as you would any Javascript. 
+
+The "precompiled" and "postcompiled" folders are only meant for high-performance utility code and graphics shaders. If you want to edit code under these folders, you'll have to run a Makefile. This Makefile takes Javascript from the "precompiled" folder and transforms it to what you see under the "postcompiled" folder. To run the Makefile, go to the root project folder and type:
+
+```
+make
+```
+
+# High Level Overview
+
 Tectonics.js is organized into several layers:
  
 | Layer | Description |
